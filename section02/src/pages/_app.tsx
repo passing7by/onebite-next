@@ -9,6 +9,7 @@ import "@/styles/globals.css";
 import type { AppProps } from "next/app";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { useEffect } from "react";
 
 // props로 Component와 pageProps라는 것을 받고 있음
 // Component: 현재 페이지 역할을 할 컴포넌트
@@ -22,6 +23,10 @@ export default function App({ Component, pageProps }: AppProps) {
     // replace: 뒤로 가기를 방지하며 페이지 이동
     // back: 페이지를 뒤로 이동
   };
+
+  useEffect(() => {
+    router.prefetch('/test');
+  }, []);
   
   return <>
   {/* 어떤 페이지로 이동하건 아래 헤더 요소가 표시됨 */}
@@ -31,7 +36,7 @@ export default function App({ Component, pageProps }: AppProps) {
     {/* CSR 방식으로 페이지를 이동시키기 위해 Link 컴포넌트 사용 */}
     <Link href={"/"}>index</Link>
     &nbsp;
-    <Link href={"/search"}>search</Link>
+    <Link href={"/search"} prefetch={false}>search</Link>
     &nbsp;
     <Link href={"/book/1"}>book/1</Link>
     <div>
